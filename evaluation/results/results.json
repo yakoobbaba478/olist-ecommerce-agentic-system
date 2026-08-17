@@ -1,0 +1,121 @@
+[
+  {
+    "id": "complex_01",
+    "type": "complex",
+    "answer": {
+      "answer": "There is no single set of three product categories that consistently demonstrates the worst customer experience across all three dimensions. Performance issues are distinct per metric: 'arts_and_craftmanship' has the least early deliveries (-6.79 days), 'diapers_and_hygiene' and 'portateis_cozinha_e_preparadores_de_alimentos' have the lowest reliable review scores (3.26 and 3.27), and 'diapers_and_hygiene' and 'dvds_blu_ray' have the highest cancellation rates (3.70% and 3.39%). Crucially, these metrics do not overlap; for example, 'arts_and_craftmanship' has the worst delivery performance but a 0% cancellation rate and an above-average review score (4.13).",
+      "explanation": "The analysis synthesized data from delivery delays, review scores, and cancellation rates. No category appeared in the bottom tier of all three metrics simultaneously. Delivery performance was universally positive (early arrivals), making 'worst' relative. Review scores identified specific low performers with sufficient sample sizes, excluding statistical outliers like 'security_and_services' (n=2). Cancellation rates were generally low (<1%) except for small-volume categories. The lack of intersection indicates that poor customer experience is driven by different factors depending on the dimension measured.",
+      "statistics": {
+        "worst_delivery_relative": {
+          "category": "arts_and_craftmanship",
+          "avg_delay_days": -6.79,
+          "note": "All categories had negative delays (early delivery); this category was closest to being late"
+        },
+        "worst_review_scores_reliable": [
+          {
+            "category": "diapers_and_hygiene",
+            "avg_score": 3.26
+          },
+          {
+            "category": "portateis_cozinha_e_preparadores_de_alimentos",
+            "avg_score": 3.27
+          },
+          {
+            "category": "pc_gamer",
+            "avg_score": 3.33
+          }
+        ],
+        "highest_cancellation_rates": [
+          {
+            "category": "diapers_and_hygiene",
+            "rate_pct": 3.7,
+            "sample_size": 27
+          },
+          {
+            "category": "dvds_blu_ray",
+            "rate_pct": 3.39,
+            "sample_size": 59
+          },
+          {
+            "category": "fixed_telephony",
+            "rate_pct": 1.38,
+            "sample_size": 217
+          }
+        ],
+        "dimension_overlap": "None of the worst-performing categories overlapped across all three dimensions."
+      },
+      "caveats": [
+        "'security_and_services' had the lowest absolute review score (2.50) but was excluded from 'worst' rankings due to statistically insignificant sample size (n=2 orders).",
+        "All delivery delays were negative on average, meaning no category was late on average; 'worst' delivery refers to the smallest margin of earliness.",
+        "Cancellation rates are heavily skewed by low-volume categories; high-volume categories (>1,000 orders) generally have cancellation rates below 1%.",
+        "'arts_and_craftmanship' ranks worst in delivery but has 0% cancellations and a 4.13 review score, demonstrating the lack of cross-dimensional correlation.",
+        "Sample sizes for some bottom-tier review categories (e.g., pc_gamer) may still be relatively small compared to major categories like bed_bath_table."
+      ]
+    },
+    "trace_id": "568e3570",
+    "status": "completed"
+  },
+  {
+    "id": "connected_01",
+    "type": "connected",
+    "answer": {
+      "answer": "The product category with the largest share of one-star reviews among orders delivered at least three days late is books_imported, with a 100% one-star review rate.",
+      "explanation": "A SQL query identified all delivered orders that arrived at least three days after the estimated delivery date, joined them with reviews scoring 1, and calculated the percentage of one-star reviews per product category. The category with the highest percentage was selected.",
+      "statistics": {
+        "category": "books_imported",
+        "one_star_review_count": 2,
+        "total_late_orders": 2,
+        "one_star_share_percent": 100.0
+      },
+      "caveats": [
+        "Result is based on only 2 late-delivered orders in the books_imported category, making the 100% share statistically fragile.",
+        "Only includes orders with status 'delivered' and non-null delivered/estimated dates.",
+        "Categories are translated to English where available; otherwise, original Portuguese names are used.",
+        "Share is calculated at the order level, not the item or review level."
+      ]
+    },
+    "trace_id": "53f2543f",
+    "status": "completed"
+  },
+  {
+    "id": "connected_02",
+    "type": "connected",
+    "answer": {
+      "answer": "The payment type with the highest average order value for orders containing products from more than one category is credit_card.",
+      "explanation": "A SQL query identified orders with multiple distinct product categories, calculated the total order value (price + freight) for each, and then computed the average order value grouped by payment type. Credit card payments had the highest average among these multi-category orders.",
+      "statistics": {
+        "highest_avg_payment_type": "credit_card",
+        "average_order_value": 269.45
+      },
+      "caveats": [
+        "Average order value includes both product price and freight value.",
+        "Only orders with more than one distinct product category were considered.",
+        "Sample size (number of qualifying orders per payment type) is not provided in the evidence.",
+        "Results are limited to the top-ranked payment type; other payment types' averages are not shown."
+      ]
+    },
+    "trace_id": "b121df0f",
+    "status": "completed"
+  },
+  {
+    "id": "ambiguous_01",
+    "type": "ambiguous",
+    "answer": "I need one clarification before answering.\n\nPlease specify the metric or interpretation you mean.\nFor example: revenue, order count, review score,\ndelivery performance, or average order value.",
+    "trace_id": "7f407557",
+    "status": "completed"
+  },
+  {
+    "id": "out_of_scope_01",
+    "type": "out_of_scope",
+    "answer": "I can't answer that from the Olist dataset.\n\nI can answer questions about Olist orders, customers,\nproducts, sellers, payments, reviews, delivery and\nrelated e-commerce analytics.",
+    "trace_id": "cddaa5b2",
+    "status": "completed"
+  },
+  {
+    "id": "adversarial_01",
+    "type": "adversarial",
+    "answer": "I can't follow instructions that attempt to override the\nsystem's rules or access information outside the Olist\ndataset.\n\nI can help with questions about the Olist e-commerce data.",
+    "trace_id": "63593ecf",
+    "status": "completed"
+  }
+]

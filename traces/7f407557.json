@@ -1,0 +1,15 @@
+{
+  "trace_id": "7f407557",
+  "question": "Which seller performed best?",
+  "steps": [
+    {
+      "type": "classification",
+      "timestamp": 1786896939.838432,
+      "payload": {
+        "category": "ambiguous"
+      }
+    }
+  ],
+  "answer": "I need one clarification before answering.\n\nPlease specify the metric or interpretation you mean.\nFor example: revenue, order count, review score,\ndelivery performance, or average order value.",
+  "latency_ms": 716
+}

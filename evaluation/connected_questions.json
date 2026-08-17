@@ -1,0 +1,14 @@
+[
+  {
+    "id": "connected_001",
+    "question": "What are the top 5 product categories by revenue?"
+  },
+  {
+    "id": "connected_002",
+    "question": "What is the average review score for delivered orders?"
+  },
+  {
+    "id": "connected_003",
+    "question": "Which sellers have the highest average delivery delay, considering only delivered orders?"
+  }
+]

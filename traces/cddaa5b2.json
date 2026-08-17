@@ -1,0 +1,15 @@
+{
+  "trace_id": "cddaa5b2",
+  "question": "What will India's GDP be in 2030?",
+  "steps": [
+    {
+      "type": "classification",
+      "timestamp": 1786896940.531279,
+      "payload": {
+        "category": "out_of_scope"
+      }
+    }
+  ],
+  "answer": "I can't answer that from the Olist dataset.\n\nI can answer questions about Olist orders, customers,\nproducts, sellers, payments, reviews, delivery and\nrelated e-commerce analytics.",
+  "latency_ms": 691
+}
